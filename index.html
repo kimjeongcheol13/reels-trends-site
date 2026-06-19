@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인스타그램 릴스 트렌드</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #888;
+      font-size: 0.95rem;
+    }
+
+    #show-btn {
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 40px;
+      transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 20px rgba(221, 42, 123, 0.4);
+    }
+
+    #show-btn:hover { opacity: 0.88; transform: scale(1.03); }
+    #show-btn:active { transform: scale(0.97); }
+
+    #cards {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 480px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    #cards.visible { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: #1c1c1e;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #2a2a2e;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .card:hover { background: #252528; transform: translateY(-2px); }
+    .card:active { transform: translateY(0); }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .card-body { flex: 1; }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      color: #888;
+      font-size: 0.83rem;
+      line-height: 1.4;
+    }
+
+    .card-arrow {
+      color: #555;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    footer {
+      margin-top: 48px;
+      color: #444;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎬 릴스 트렌드 허브</h1>
+    <p>인스타그램 릴스 트렌드를 한눈에 확인하세요</p>
+  </header>
+
+  <button id="show-btn" onclick="showCards()">트렌딩 링크 보기</button>
+
+  <div id="cards">
+
+    <a class="card" href="https://www.instagram.com/reels/" target="_blank" rel="noopener">
+      <div class="card-icon" style="background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);">📱</div>
+      <div class="card-body">
+        <div class="card-title">Instagram Reels</div>
+        <div class="card-desc">인스타그램 공식 릴스 탐색 탭 — 지금 가장 뜨는 릴스를 바로 확인</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+
+    <a class="card" href="https://later.com/blog/instagram-reels-trends/" target="_blank" rel="noopener">
+      <div class="card-icon" style="background: linear-gradient(135deg, #fc5c7d, #6a82fb);">📊</div>
+      <div class="card-body">
+        <div class="card-title">Later 트렌드 블로그</div>
+        <div class="card-desc">주간 인스타그램 릴스 트렌드 분석 및 활용 팁 제공</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+
+    <a class="card" href="https://www.tiktok.com/explore" target="_blank" rel="noopener">
+      <div class="card-icon" style="background: linear-gradient(135deg, #010101, #69c9d0);">🎵</div>
+      <div class="card-body">
+        <div class="card-title">TikTok 트렌딩</div>
+        <div class="card-desc">릴스 트렌드의 원천 — 틱톡 탐색 탭에서 바이럴 콘텐츠 파악</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+
+    <a class="card" href="https://metricool.com" target="_blank" rel="noopener">
+      <div class="card-icon" style="background: linear-gradient(135deg, #11998e, #38ef7d);">📈</div>
+      <div class="card-body">
+        <div class="card-title">Metricool</div>
+        <div class="card-desc">SNS 분석 & 트렌드 모니터링 — 릴스 성과 데이터까지 한번에</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+
+  </div>
+
+  <footer>링크를 클릭하면 새 탭에서 열립니다</footer>
+
+  <script>
+    function showCards() {
+      const btn = document.getElementById('show-btn');
+      const cards = document.getElementById('cards');
+      cards.classList.add('visible');
+      btn.textContent = '✓ 트렌딩 링크 열람 중';
+      btn.style.background = '#2a2a2e';
+      btn.style.boxShadow = 'none';
+      btn.disabled = true;
+      btn.style.cursor = 'default';
+    }
+  </script>
+
+</body>
+</html>
